@@ -1,346 +1,322 @@
 <template>
-  <div class="space-y-12 py-8">
+  <div class="min-h-screen bg-background">
     <!-- Hero Section -->
-    <section class="text-center space-y-4">
-      <h1 class="text-4xl font-bold tracking-tight">
-        <span class="text-primary">Vibecoding</span> Nuxt Starter
-      </h1>
-      <p class="text-xl text-muted-foreground max-w-2xl mx-auto">
-        A modern template for rapidly starting new projects with Nuxt, Supabase, and AI features.
-        Optimized for Vercel deployment with AI Gateway integration for scalable production applications.
-      </p>
-      <div class="flex gap-4 justify-center">
-        <NuxtLink
-          to="https://github.com/katokdoescode/vibecoding-nuxt-template"
-          target="_blank"
-          class="text-primary hover:underline"
-        >
-          <Icon
-            name="lucide:github"
-            class="mr-2 h-4 w-4"
-          />
-          View on GitHub
-        </NuxtLink>
+    <section class="relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="text-center space-y-8">
+          <div class="space-y-4">
+            <h1 class="text-5xl md:text-6xl font-bold tracking-tight">
+              <span class="text-primary">Find Your Cycle</span>
+              <br>
+              <span class="text-foreground">Soul Sisters</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+              A privacy-first, women-only friend-finding app that matches you based on similar menstrual cycle patterns,
+              symptoms, and life goals. Finally, a community that truly understands your rhythm.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <AuthDialog v-model="isAuthDialogOpen" />
+            <Button
+              size="lg"
+              class="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-3"
+            >
+              Start Your Journey
+              <Icon
+                name="lucide:arrow-right"
+                class="ml-2 h-4 w-4"
+              />
+            </Button>
+            <Button
+              variant="outline"
+              size="lg"
+              class="px-8 py-3"
+            >
+              Learn More
+              <Icon
+                name="lucide:info"
+                class="ml-2 h-4 w-4"
+              />
+            </Button>
+          </div>
+
+          <div class="flex items-center justify-center gap-8 text-sm text-muted-foreground">
+            <div class="flex items-center gap-2">
+              <Icon
+                name="lucide:shield-check"
+                class="h-4 w-4 text-primary"
+              />
+              <span>Privacy First</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <Icon
+                name="lucide:users"
+                class="h-4 w-4 text-primary"
+              />
+              <span>Women Only</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <Icon
+                name="lucide:heart"
+                class="h-4 w-4 text-primary"
+              />
+              <span>Science-Based</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Implementation Progress Section -->
+    <section class="py-16 bg-muted/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center space-y-4 mb-12">
+          <h2 class="text-3xl font-bold">
+            Building PhasePals Together
+          </h2>
+          <p class="text-muted-foreground max-w-2xl mx-auto">
+            We're actively developing PhasePals with privacy and community at our core.
+            Track our progress and see what's coming next.
+          </p>
+        </div>
+        <div class="max-w-4xl mx-auto">
+          <ImplementationTodoList />
+        </div>
       </div>
     </section>
 
     <!-- Features Section -->
-    <section class="mx-auto space-y-8">
-      <h2 class="text-3xl font-bold text-center">
-        Key Features
-      </h2>
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <Card>
-          <CardHeader>
-            <CardTitle class="flex items-center gap-2">
-              <Icon
-                name="lucide:cpu"
-                class="h-5 w-5 text-primary"
-              />
-              Modern Nuxt Stack
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p class="text-muted-foreground">
-              Built with Nuxt for a powerful, flexible, and scalable frontend with server-side rendering and static site generation.
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle class="flex items-center gap-2">
-              <Icon
-                name="lucide:database"
-                class="h-5 w-5 text-primary"
-              />
-              Supabase Integration
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p class="text-muted-foreground">
-              Complete backend solution with authentication, database, and real-time capabilities powered by Supabase.
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle class="flex items-center gap-2">
-              <Icon
-                name="lucide:brain"
-                class="h-5 w-5 text-primary"
-              />
-              AI-Powered Features
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p class="text-muted-foreground">
-              Ready-to-use AI capabilities via OpenAI API integration for building intelligent applications.
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle class="flex items-center gap-2">
-              <Icon
-                name="lucide:palette"
-                class="h-5 w-5 text-primary"
-              />
-              Beautiful UI
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p class="text-muted-foreground">
-              Pre-configured with Tailwind CSS v4 and Shadcn UI components for fast, beautiful, and adaptive UI development.
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle class="flex items-center gap-2">
-              <Icon
-                name="lucide:shield-check"
-                class="h-5 w-5 text-primary"
-              />
-              Authentication Ready
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p class="text-muted-foreground">
-              Google OAuth integration with secure authentication flows and user management out of the box.
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle class="flex items-center gap-2">
-              <Icon
-                name="lucide:credit-card"
-                class="h-5 w-5 text-primary"
-              />
-              Payment Integration
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p class="text-muted-foreground">
-              Stripe payment processing built-in for handling subscriptions and one-time payments.
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle class="flex items-center gap-2">
-              <Icon
-                name="lucide:rocket"
-                class="h-5 w-5 text-primary"
-              />
-              Vercel Deployment
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p class="text-muted-foreground">
-              Optimized for Vercel deployment with edge functions, automatic deployments, and global CDN distribution.
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle class="flex items-center gap-2">
-              <Icon
-                name="lucide:network"
-                class="h-5 w-5 text-primary"
-              />
-              Vercel AI Gateway
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p class="text-muted-foreground">
-              Integrated Vercel AI Gateway for scalable AI API management with rate limiting, caching, and analytics.
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle class="flex items-center gap-2">
-              <Icon
-                name="lucide:bar-chart-3"
-                class="h-5 w-5 text-primary"
-              />
-              Vercel Analytics
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p class="text-muted-foreground">
-              Built-in Vercel Analytics for real-time performance monitoring and user behavior insights.
-            </p>
-          </CardContent>
-        </Card>
-      </div>
-    </section>
-
-    <!-- Quick Start Section -->
-    <section class="space-y-6 bg-muted/50 rounded-lg p-8">
-      <h2 class="text-3xl font-bold text-center">
-        Quick Start
-      </h2>
-      <div class="max-w-2xl mx-auto space-y-4">
-        <div class="flex items-center gap-4">
-          <div class="bg-primary text-primary-foreground rounded-full w-8 h-8 flex items-center justify-center text-sm font-semibold">
-            1
-          </div>
-          <div>
-            <h3 class="font-semibold">
-              Install Dependencies
-            </h3>
-            <code class="text-sm bg-background px-2 py-1 rounded">npm install</code>
-          </div>
+    <section class="py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center space-y-4 mb-12">
+          <h2 class="text-3xl font-bold">
+            Designed for Your Cycle Journey
+          </h2>
+          <p class="text-muted-foreground max-w-2xl mx-auto">
+            Every feature is crafted with your privacy, safety, and well-being in mind.
+          </p>
         </div>
-        <div class="flex items-center gap-4">
-          <div class="bg-primary text-primary-foreground rounded-full w-8 h-8 flex items-center justify-center text-sm font-semibold">
-            2
-          </div>
-          <div>
-            <h3 class="font-semibold">
-              Setup Environment
-            </h3>
-            <code class="text-sm bg-background px-2 py-1 rounded">cp ./.env.example ./.env</code>
-          </div>
-        </div>
-        <div class="flex items-center gap-4">
-          <div class="bg-primary text-primary-foreground rounded-full w-8 h-8 flex items-center justify-center text-sm font-semibold">
-            3
-          </div>
-          <div>
-            <h3 class="font-semibold">
-              Start Development
-            </h3>
-            <code class="text-sm bg-background px-2 py-1 rounded">npm run dev</code>
-          </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <Card class="hover:shadow-lg transition-shadow">
+            <CardHeader>
+              <CardTitle class="flex items-center gap-2">
+                <Icon
+                  name="lucide:heart"
+                  class="h-5 w-5 text-primary"
+                />
+                Cycle-Aware Matching
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p class="text-muted-foreground">
+                Connect with women who understand your cycle patterns and energy levels.
+                Our evidence-based matching focuses on compatibility, not myths.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card class="hover:shadow-lg transition-shadow">
+            <CardHeader>
+              <CardTitle class="flex items-center gap-2">
+                <Icon
+                  name="lucide:shield"
+                  class="h-5 w-5 text-primary"
+                />
+                Privacy-First Design
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p class="text-muted-foreground">
+                Your data stays yours. Pseudonymous profiles, optional anonymous signup,
+                and granular privacy controls put you in charge.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card class="hover:shadow-lg transition-shadow">
+            <CardHeader>
+              <CardTitle class="flex items-center gap-2">
+                <Icon
+                  name="lucide:users"
+                  class="h-5 w-5 text-primary"
+                />
+                Supportive Circles
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p class="text-muted-foreground">
+                Join micro-communities for specific topics like "Severe cramps crew" or
+                "Postpartum night-owls" with women who get it.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card class="hover:shadow-lg transition-shadow">
+            <CardHeader>
+              <CardTitle class="flex items-center gap-2">
+                <Icon
+                  name="lucide:calendar"
+                  class="h-5 w-5 text-primary"
+                />
+                Phase-Based Events
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p class="text-muted-foreground">
+                Plan meetups that align with your current cycle phase and energy levels.
+                From cozy movie nights to energizing group activities.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card class="hover:shadow-lg transition-shadow">
+            <CardHeader>
+              <CardTitle class="flex items-center gap-2">
+                <Icon
+                  name="lucide:message-circle"
+                  class="h-5 w-5 text-primary"
+                />
+                Secure Messaging
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p class="text-muted-foreground">
+                Chat safely with built-in photo-blur, reporting tools, and moderation.
+                Connect at your own pace with peace of mind.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card class="hover:shadow-lg transition-shadow">
+            <CardHeader>
+              <CardTitle class="flex items-center gap-2">
+                <Icon
+                  name="lucide:smartphone"
+                  class="h-5 w-5 text-primary"
+                />
+                Health Integration
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p class="text-muted-foreground">
+                Optionally import cycle data from Apple Health. Your metrics stay on your device
+                until you choose to share them.
+              </p>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </section>
 
-    <!-- What You Can Build Section -->
-    <section class="space-y-8">
-      <h2 class="text-3xl font-bold text-center">
-        What You Can Build
-      </h2>
-      <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-        <div class="space-y-4">
-          <h3 class="text-xl font-semibold flex items-center gap-2">
-            <Icon
-              name="lucide:sparkles"
-              class="h-5 w-5 text-primary"
-            />
-            AI-Powered Applications
-          </h3>
-          <ul class="space-y-2 text-muted-foreground">
-            <li>• Chatbots and conversational AI</li>
-            <li>• Content generation tools</li>
-            <li>• Code assistants and IDE plugins</li>
-            <li>• Automated workflows and agents</li>
-          </ul>
+    <!-- Target Audience Section -->
+    <section class="py-16 bg-muted/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center space-y-4 mb-12">
+          <h2 class="text-3xl font-bold">
+            Who Is PhasePals For?
+          </h2>
+          <p class="text-muted-foreground max-w-2xl mx-auto">
+            We're building this for specific women who deserve understanding and support.
+          </p>
         </div>
 
-        <div class="space-y-4">
-          <h3 class="text-xl font-semibold flex items-center gap-2">
-            <Icon
-              name="lucide:users"
-              class="h-5 w-5 text-primary"
-            />
-            SaaS Applications
-          </h3>
-          <ul class="space-y-2 text-muted-foreground">
-            <li>• User authentication and management</li>
-            <li>• Subscription-based services</li>
-            <li>• Multi-tenant applications</li>
-            <li>• Real-time collaboration tools</li>
-          </ul>
-        </div>
+        <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <Card class="bg-card/50">
+            <CardHeader>
+              <CardTitle class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                  <span class="text-primary-foreground text-sm font-bold">A</span>
+                </div>
+                Meet Anna, 27
+              </CardTitle>
+              <CardDescription>Urban Professional</CardDescription>
+            </CardHeader>
+            <CardContent class="space-y-3">
+              <p class="text-muted-foreground">
+                "I have irregular cycles and feel like no one understands what I'm going through.
+                I just want friends who get why I sometimes need to cancel plans last minute."
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <Badge variant="secondary">
+                  Irregular cycles
+                </Badge>
+                <Badge variant="secondary">
+                  Career-focused
+                </Badge>
+                <Badge variant="secondary">
+                  Seeks understanding
+                </Badge>
+              </div>
+            </CardContent>
+          </Card>
 
-        <div class="space-y-4">
-          <h3 class="text-xl font-semibold flex items-center gap-2">
-            <Icon
-              name="lucide:globe"
-              class="h-5 w-5 text-primary"
-            />
-            Web Applications
-          </h3>
-          <ul class="space-y-2 text-muted-foreground">
-            <li>• E-commerce platforms</li>
-            <li>• Content management systems</li>
-            <li>• Progressive Web Apps (PWA)</li>
-            <li>• Static and dynamic sites</li>
-          </ul>
-        </div>
-
-        <div class="space-y-4">
-          <h3 class="text-xl font-semibold flex items-center gap-2">
-            <Icon
-              name="lucide:zap"
-              class="h-5 w-5 text-primary"
-            />
-            Developer Tools
-          </h3>
-          <ul class="space-y-2 text-muted-foreground">
-            <li>• MCP (Model Context Protocol) servers</li>
-            <li>• API integrations and webhooks</li>
-            <li>• Developer documentation sites</li>
-            <li>• CLI tools and utilities</li>
-          </ul>
+          <Card class="bg-card/50">
+            <CardHeader>
+              <CardTitle class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                  <span class="text-primary-foreground text-sm font-bold">M</span>
+                </div>
+                Meet Maya, 34
+              </CardTitle>
+              <CardDescription>TTC Journey</CardDescription>
+            </CardHeader>
+            <CardContent class="space-y-3">
+              <p class="text-muted-foreground">
+                "I'm trying to conceive and would love to connect with other women in the same life stage.
+                Having a supportive community during this emotional journey means everything."
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <Badge variant="secondary">
+                  TTC
+                </Badge>
+                <Badge variant="secondary">
+                  Family planning
+                </Badge>
+                <Badge variant="secondary">
+                  Wants support
+                </Badge>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </section>
 
-    <!-- AI-Powered Development Section -->
-    <section class="space-y-8 bg-gradient-to-r from-primary/5 to-blue-500/5 rounded-lg p-8">
-      <h2 class="text-3xl font-bold text-center">
-        AI-Powered Development
-      </h2>
-      <div class="max-w-4xl mx-auto space-y-6">
-        <p class="text-lg text-muted-foreground text-center">
-          This template is designed specifically for AI-assisted development workflows.
-          Leverage the power of AI coding tools to accelerate your development process.
-        </p>
-
-        <div class="grid md:grid-cols-2 gap-8">
-          <div class="space-y-4">
-            <h3 class="text-xl font-semibold flex items-center gap-2">
+    <!-- CTA Section -->
+    <section class="py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="space-y-6">
+          <h2 class="text-3xl font-bold">
+            Ready to Find Your Cycle Sisters?
+          </h2>
+          <p class="text-muted-foreground text-lg">
+            Join our waitlist and be the first to know when we launch.
+            We're building this carefully with your privacy and safety as our top priority.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <Button
+              size="lg"
+              class="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-3"
+            >
+              Join Waitlist
               <Icon
-                name="lucide:wand-2"
-                class="h-5 w-5 text-primary"
+                name="lucide:mail"
+                class="ml-2 h-4 w-4"
               />
-              Build it with any AI IDE or Claude Code
-            </h3>
-            <ul class="space-y-2 text-muted-foreground">
-              <li>• Built with Claude Code in mind for optimal AI-assisted development</li>
-              <li>• Structured codebase that AI tools can easily understand and modify</li>
-              <li>• Comprehensive documentation and clear component architecture</li>
-              <li>• Automated testing and deployment workflows</li>
-            </ul>
-          </div>
-
-          <div class="space-y-4">
-            <h3 class="text-xl font-semibold flex items-center gap-2">
+            </Button>
+            <Button
+              variant="outline"
+              size="lg"
+              class="px-8 py-3"
+            >
+              Follow Our Journey
               <Icon
-                name="lucide:bot"
-                class="h-5 w-5 text-primary"
+                name="lucide:twitter"
+                class="ml-2 h-4 w-4"
               />
-              AI Development Benefits
-            </h3>
-            <ul class="space-y-2 text-muted-foreground">
-              <li>• Rapid prototyping and feature implementation</li>
-              <li>• Intelligent code completion and refactoring</li>
-              <li>• Automated debugging and error resolution</li>
-              <li>• Natural language to code translation</li>
-            </ul>
+            </Button>
           </div>
         </div>
       </div>
@@ -349,10 +325,12 @@
 </template>
 
 <script setup lang="ts">
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { ref } from 'vue';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import ImplementationTodoList from '@/components/ImplementationTodoList.vue';
+import AuthDialog from '@/components/AuthDialog.vue';
+
+const isAuthDialogOpen = ref(false);
 </script>

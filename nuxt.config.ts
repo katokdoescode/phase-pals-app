@@ -17,10 +17,10 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   app: {
     head: {
-      title: 'Base Vibe Coding Template',
+      title: 'PhasePals - Women\'s Cycle-Aware Friendship App',
       meta: [
-        { name: 'description', content: 'Base Vibe Coding Template' },
-        { name: 'keywords', content: 'template, coding, nuxt, tailwind, shadcn, supabase, mcp, ai' },
+        { name: 'description', content: 'A privacy-first, women-only friend-finding app that matches users based on menstrual cycle patterns, symptoms, and life goals.' },
+        { name: 'keywords', content: 'women\'s health, menstrual cycle, friendship, privacy, community, cycle tracking' },
       ],
     },
   },
